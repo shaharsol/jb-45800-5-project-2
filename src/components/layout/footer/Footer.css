@@ -1,0 +1,8 @@
+.Footer {
+    padding: 10px 0;
+    background-color: var(--bg-main);
+    border: 1px solid var(--card-border);
+    text-align: center;
+    font-size: var(--font-size-small);
+    font-weight: bold;
+}

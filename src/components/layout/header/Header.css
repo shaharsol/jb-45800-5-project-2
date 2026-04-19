@@ -1,0 +1,20 @@
+.Header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  min-height: 20px;
+  padding: 10px 0;
+  background-color: var(--bg-main);
+  border: 1px solid var(--card-border);
+}
+
+.Header .active {
+  color: var(--button-color);
+  font-weight: bold;
+}

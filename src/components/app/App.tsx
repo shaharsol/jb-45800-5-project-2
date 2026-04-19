@@ -1,11 +1,16 @@
 import './App.css'
+import { BrowserRouter } from 'react-router-dom'
+import Layout from '../layout/layout/Layout'
 
-function App() {
+export default function App() {
   return (
     <>
-      <h1>I'm here!</h1>
+      <BrowserRouter>
+          {/* <Redux store={store}>
+            <Layout />
+          </Redux> */}
+          <Layout />
+      </BrowserRouter>
     </>
   )
 }
-
-export default App
