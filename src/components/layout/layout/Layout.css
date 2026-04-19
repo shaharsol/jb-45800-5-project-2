@@ -20,7 +20,7 @@ body{
 
 .Layout > main {
     grid-row: 2 ;
-    overflow: auto;
+    
 }
 
 .Layout > footer {

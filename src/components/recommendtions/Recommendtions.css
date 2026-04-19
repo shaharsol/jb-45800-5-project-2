@@ -1,0 +1,6 @@
+.Recommendations {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-main);
+    height: 100%;
+}

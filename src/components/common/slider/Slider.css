@@ -1,4 +1,4 @@
-.slider {
+.Slider {
   width: 50px;
   height: 26px;
   background: var(--slider-off);
@@ -7,11 +7,11 @@
   cursor: pointer;
 }
 
-.slider.active {
+.Slider.active {
   background: var(--button-color);
 }
 
-.slider .thumb {
+.Slider .thumb {
   width: 20px;
   height: 20px;
   background: var(--slider-thumb); 
@@ -22,7 +22,7 @@
   transition: transform 0.3s;
 }
 
-.slider .thumb {
+.Slider .thumb {
   width: 20px;
   height: 20px;
   background: var(--slider-thumb);
@@ -33,6 +33,6 @@
   transition: transform 0.3s;
 }
 
-.slider.active .thumb {
+.Slider.active .thumb {
   transform: translateX(24px);
 }
