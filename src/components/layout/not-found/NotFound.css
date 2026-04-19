@@ -1,0 +1,14 @@
+.NotFound{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+   
+    width: 200px;
+    height: fit-content;
+    
+    margin: 100px auto;
+    padding: 20px;
+}
