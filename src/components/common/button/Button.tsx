@@ -2,7 +2,7 @@ import './Button.css';
 
 interface ButtonProps {
   label: string;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement> | null) => void;
 }
 
 export default function Button({ label, onClick }: ButtonProps) {
