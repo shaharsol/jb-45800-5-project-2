@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import coinsSlice from './coins-Slice';
+import coinsSlice from './coins-slice';
 
 const store = configureStore({
     reducer: {

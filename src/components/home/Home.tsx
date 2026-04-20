@@ -1,7 +1,7 @@
 import './Home.css';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { useEffect, useState } from 'react';
-import { searchCoins, setCoins } from '../../redux/coins-Slice';
+import { searchCoins, setCoins } from '../../redux/coins-slice';
 import Card from '../card/Card';
 import CoinsService from '../../services/CoinsService';
 
