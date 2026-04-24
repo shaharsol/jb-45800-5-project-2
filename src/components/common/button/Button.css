@@ -8,6 +8,9 @@
   text-transform: uppercase;
   cursor: pointer;
 }
+.btn-Narrow {
+ width: auto;
+}
 .btn-OK {
   background: var(--button-Ok-color);
 } 

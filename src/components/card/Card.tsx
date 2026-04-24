@@ -9,10 +9,10 @@ interface CardProps {
     iconUrl: string;
     isSelected: boolean;
     //onSelectChange: (symbol: string, prevSelected: boolean) => boolean;
-    // onInfoClick: (symbol: string, e) => void;
+    onInfoClick: (symbol: string) => void;
 }
 
-export default function Card({ symbol, name, iconUrl, isSelected }: CardProps) {
+export default function Card({ symbol, name, iconUrl, isSelected, onInfoClick }: CardProps) {
     const [isToggled, setIsToggled] = useState(isSelected);
 
     return (
@@ -25,7 +25,7 @@ export default function Card({ symbol, name, iconUrl, isSelected }: CardProps) {
                 </div>
                 <Slider isActive={isToggled} onToggle={() => setIsToggled(!isToggled)} />
             </div>
-            <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={(e) => alert(`Symbol: ${symbol}\n Top: ${e?.currentTarget.getBoundingClientRect().top}\n Left: ${e?.currentTarget.getBoundingClientRect().left}`)} />
+            <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={() => onInfoClick(symbol)} />
         </div>
     );
 };
