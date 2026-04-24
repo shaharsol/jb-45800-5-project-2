@@ -34,10 +34,10 @@ export default function Home() {
                 <input type="text" placeholder="Search coins..." onChange={(e) => dispatch(searchCoins(e.target.value))} />
             </div>
             <div className="cards-container">
-                {isLoading && <p className="notfound">Loading coins...</p>}
-                {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">No coins found</p>}
-                {!isLoading && !isLoaded && <p className="notfound">Failed to load coins</p>}
-                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} symbol={c.symbol} name={c.name} iconUrl={c.image} isSelected={false} />)}
+                {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
+                {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
+                {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_LOADFAILED}</p>}
+                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} symbol={c.symbol} name={c.name} iconUrl={c.image} isSelected={false} onSelectChange={() => false} />)}
             </div>
         </div>
     )

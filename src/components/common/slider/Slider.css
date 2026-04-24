@@ -8,7 +8,7 @@
 }
 
 .Slider.active {
-  background: var(--button-color);
+  background: var(--button-Ok-color);
 }
 
 .Slider .thumb {
