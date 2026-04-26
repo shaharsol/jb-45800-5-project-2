@@ -55,7 +55,6 @@ async getRecFromChat(msg: string, apiKEY?: string):Promise<string | number>{
    const genAI = new GoogleGenerativeAI(key);
    const model = genAI.getGenerativeModel({ model:  "gemini-2.0-flash-lite" });
 
-complete
   const prompt: string = msg;
 
   const contents: Content[] = [
