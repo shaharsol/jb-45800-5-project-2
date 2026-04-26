@@ -1,0 +1,17 @@
+<svg width="220" height="80" viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Circle Icon -->
+  <circle cx="70" cy="70" r="40" fill="#111827" stroke="#00D1FF" stroke-width="3"/>
+  
+  <!-- Apex Triangle -->
+  <polygon points="70,40 90,90 50,90" fill="#00D1FF"/>
+  
+  <!-- Ledger Line -->
+  <line x1="58" y1="75" x2="82" y2="75" stroke="#111827" stroke-width="3"/>
+
+  <!-- Text -->
+  <text x="140" y="75" font-family="Arial, sans-serif" font-size="30" fill="#111827" font-weight="bold">
+    ApexLedger
+  </text>
+
+</svg>
