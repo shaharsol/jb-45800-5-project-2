@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type Coin from '../models/Coin';
+import type CoinDetails from '../models/CoinDetails';
 
 type CoinsState = {
     coins: Coin[];
@@ -7,16 +8,11 @@ type CoinsState = {
     loading: boolean;
     error: string | null;
     detailsCache: {
-        [id: string]: CacheItem;
+        [id: string]: CoinCache;
     };
 };
 
-type CoinDetails = {
-    usd: number;
-    eur: number;
-    ils: number;
-};
-type CacheItem = {
+type CoinCache = {
     data: CoinDetails;
     timestamp: number;
 };

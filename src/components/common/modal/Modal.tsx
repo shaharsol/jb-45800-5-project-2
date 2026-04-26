@@ -28,7 +28,7 @@ export default function Modal({ open, title, primaryButton, secondaryButton, chi
         <div className="overlay" >
             <div className="modal">
                 <div className="modal-header">
-                    {title && <h2>{title}</h2>}
+                    {title}
                 </div>
                 <div className="modal-body">
                     {children}

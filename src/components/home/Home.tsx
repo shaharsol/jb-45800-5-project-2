@@ -1,11 +1,10 @@
 import './Home.css';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { useEffect, useState } from 'react';
-import { searchCoins, setCoins, setCoinDetails } from '../../redux/coins-slice';
+import { searchCoins, setCoins } from '../../redux/coins-slice';
 import Card from '../card/Card';
 import CoinsService from '../../services/CoinsService';
 import Modal from '../common/modal/Modal';
-import Button from '../common/button/Button';
 
 export default function Home() {
     const [isLoading, setIsLoading] = useState<boolean>(false)
