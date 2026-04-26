@@ -66,10 +66,12 @@ export default function Home() {
             - удаление монеты из localStorage при снятии выделения
             - восстановление из localStorage при загрузке страницы
             - окно с предупреждением при попытке выделить более 5 монет
-                    <input type="radio" id={coin} name="selectedCoins" value={coin} />
             */}
 
-            <Modal open={isModalOpen} title={import.meta.env.VITE_TITLE_MAX_COINS} primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => setModalOpen(false) }}>
+            <Modal open={isModalOpen}
+                title={import.meta.env.VITE_TITLE_MAX_COINS}
+                primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => setModalOpen(false) }}
+                secondaryButton={{ text: import.meta.env.VITE_BUTTON_CLOSE, onClick: () => setModalOpen(false) }}>
                 <p>{import.meta.env.VITE_MESSAGE_MAX_COINS_EXCEEDED}</p>
                 {selectedCoins.map(coin => (
                     <div>
