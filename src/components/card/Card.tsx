@@ -8,7 +8,6 @@ import type { RootState } from '../../redux/store';
 import { useDispatch, useSelector } from 'react-redux';
 import coinsService from '../../services/CoinsService';
 import { setCoinDetails } from '../../redux/coins-slice';
-import type CoinDetails from '../../models/CoinDetails';
 
 interface CardProps {
     cardData: Coin;
@@ -20,7 +19,6 @@ export default function Card({ cardData, isSelected, onSelectChange }: CardProps
     const { id, symbol, name, image } = cardData;
     const [isToggled, setIsToggled] = useState(isSelected);
     const [isModalOpen, setModalOpen] = useState(false);
-    // const [modalContent, setModalContent] = useState<CoinDetails | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const dispatch = useDispatch();
     const cache = useSelector((state: RootState) => state.coins.detailsCache[id]);
@@ -48,7 +46,6 @@ export default function Card({ cardData, isSelected, onSelectChange }: CardProps
                 setIsLoading(false);
             }
         }
-        // setModalContent(cache?.data);
         setModalOpen(true);
     };
 

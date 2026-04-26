@@ -5,6 +5,7 @@ import { searchCoins, setCoins } from '../../redux/coins-slice';
 import Card from '../card/Card';
 import CoinsService from '../../services/CoinsService';
 import Modal from '../common/modal/Modal';
+import Db from '../../services/Db';
 
 export default function Home() {
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -13,7 +14,8 @@ export default function Home() {
     const filteredCoins = useAppSelector(state => state.coins.filteredCoins)
 
     const [isModalOpen, setModalOpen] = useState(false);
-    const [modalContent, setModalContent] = useState<React.ReactNode | null>(null);
+    // const [selectedCoin, setSelectedCoin] = useState<string>('');
+    const [selectedCoins, setSelectedCoins] = useState<string[]>([]);
 
     useEffect(() => {
         (async () => {
@@ -33,8 +35,17 @@ export default function Home() {
     }, [dispatch]);
 
     const handleSelectChange = (nameSelected: string, prevSelected: boolean) => {
-        // TO DO: add/remove from localStorage, check max coins limit, show modal if limit exceeded
-        console.log(`Selected ${nameSelected}, previously selected: ${prevSelected}`);
+        setSelectedCoins(Db.getSelectedCoins());
+        console.log(selectedCoins);
+        if (prevSelected) {
+            Db.removeSelectedCoin(nameSelected);
+        } else {
+            if (selectedCoins.length >= Number(import.meta.env.VITE_MAX_COINS)) {
+                setModalOpen(true);
+                return;
+            }
+            Db.addSelectedCoin(nameSelected);
+        }
     }
 
     return (
@@ -54,10 +65,18 @@ export default function Home() {
             - сохранение выбранных монет в localStorage
             - удаление монеты из localStorage при снятии выделения
             - восстановление из localStorage при загрузке страницы
-            - окно с предупреждением при попытке выделить более 5 монет */}
+            - окно с предупреждением при попытке выделить более 5 монет
+                    <input type="radio" id={coin} name="selectedCoins" value={coin} />
+            */}
 
             <Modal open={isModalOpen} title={import.meta.env.VITE_TITLE_MAX_COINS} primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => setModalOpen(false) }}>
-                {modalContent}
+                <p>{import.meta.env.VITE_MESSAGE_MAX_COINS_EXCEEDED}</p>
+                {selectedCoins.map(coin => (
+                    <div>
+                        <input type="radio" id={coin} name="selectedCoins" value={coin} />
+                        <label htmlFor={coin}>{coin}</label>
+                    </div>
+                ))}
             </Modal>
         </div>
     )
