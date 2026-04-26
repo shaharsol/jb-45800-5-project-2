@@ -13,15 +13,15 @@ import type CoinDetails from '../../models/CoinDetails';
 interface CardProps {
     cardData: Coin;
     isSelected: boolean;
-    //onSelectChange: (symbol: string, prevSelected: boolean) => boolean;
-    // onInfoClick: (symbol: string) => void;
+    onSelectChange: (nameSelected: string, prevSelected: boolean) => void;
 }
 
-export default function Card({ cardData, isSelected }: CardProps) {
+export default function Card({ cardData, isSelected, onSelectChange }: CardProps) {
     const { id, symbol, name, image } = cardData;
     const [isToggled, setIsToggled] = useState(isSelected);
     const [isModalOpen, setModalOpen] = useState(false);
-    const [modalContent, setModalContent] = useState<CoinDetails | null>(null);
+    // const [modalContent, setModalContent] = useState<CoinDetails | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(false)
     const dispatch = useDispatch();
     const cache = useSelector((state: RootState) => state.coins.detailsCache[id]);
 
@@ -31,7 +31,7 @@ export default function Card({ cardData, isSelected }: CardProps) {
         const isCasheValid = cache && (Date.now() - cache.timestamp < import.meta.env.VITE_COIN_DETAILS_CACHE_DURATION);
         if (!isCasheValid) {
             try {
-                // alert(`Loading details for ${symbol}...`);
+                setIsLoading(true);
                 const data = await coinsService.getCoinDetails(id);
                 dispatch(setCoinDetails({
                     id, data: {
@@ -40,14 +40,19 @@ export default function Card({ cardData, isSelected }: CardProps) {
                         ils: data.market_data.current_price.ils
                     }
                 }));
+                setIsLoading(false);
             } catch (err) {
                 console.log(`Failed to load coin ${id} details`)
                 console.log(err);
+            } finally {
+                setIsLoading(false);
             }
         }
-        setModalContent(cache?.data);
+        // setModalContent(cache?.data);
         setModalOpen(true);
     };
+
+    const prices = cache?.data;
 
     return (
         <div className="Card">
@@ -57,7 +62,7 @@ export default function Card({ cardData, isSelected }: CardProps) {
                     <span className="symbol">{symbol}</span>
                     <span className="name">{name}</span>
                 </div>
-                <Slider isActive={isToggled} onToggle={() => setIsToggled(!isToggled)} />
+                <Slider isActive={isToggled} onToggle={() => { setIsToggled(!isToggled); onSelectChange(name, isToggled); }} />
             </div>
             <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={handleMoreInfo} />
 
@@ -65,12 +70,13 @@ export default function Card({ cardData, isSelected }: CardProps) {
                 text: import.meta.env.VITE_BUTTON_CLOSE_INFO,
                 onClick: () => setModalOpen(false)
             }}>
-                {!modalContent && <p className="notfound">{import.meta.env.VITE_MESSAGE_COIN_DETAILS_LOADFAILED}</p>}
-                {modalContent && (
+                {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
+                {!isLoading && !prices && <p className="notfound">{import.meta.env.VITE_MESSAGE_COIN_DETAILS_LOADFAILED}</p>}
+                {!isLoading && prices && (
                     <div className="coin-details">
-                        <p>USD: ${modalContent.usd}</p>
-                        <p>EUR: €{modalContent.eur}</p>
-                        <p>ILS: ₪{modalContent.ils}</p>
+                        <p>USD: ${prices.usd}</p>
+                        <p>EUR: €{prices.eur}</p>
+                        <p>ILS: ₪{prices.ils}</p>
                     </div>
                 )}
             </Modal>
