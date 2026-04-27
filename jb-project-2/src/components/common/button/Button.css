@@ -1,0 +1,11 @@
+div > button {
+  border-radius: 1rem;
+  box-shadow: 3px 6px 8px rgba(0, 0, 0, 0.2);
+
+  transition: all 3s ease-in-out;
+}
+
+button:hover {
+  transform: translateY(-5px);
+  box-shadow: 5px 10px 12px rgba(0, 0, 0, 0.3);
+}
