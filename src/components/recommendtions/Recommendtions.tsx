@@ -3,7 +3,7 @@ import './Recommendtions.css';
 export default function Recommendtions() {
     return (
         <div className="Recommendations">
-            Place AI recommendations here
+            <p className="notfound">{import.meta.env.VITE_MESSAGE_NO_COINS_SELECTED}</p>
         </div>
     )
 }

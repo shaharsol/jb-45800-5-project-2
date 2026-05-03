@@ -4,3 +4,7 @@
     background-color: var(--bg-main);
     height: 100%;
 }
+
+.Recommendations .notfound {
+    text-align: center;
+}

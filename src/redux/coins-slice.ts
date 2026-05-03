@@ -44,7 +44,7 @@ const coinsSlice = createSlice({
             );
         },
 
-        setCoinDetails(state, action) {
+        setCoinDetails: (state, action: PayloadAction<{ id: string; data: CoinDetails }>) => {
             const { id, data } = action.payload;
 
             state.detailsCache[id] = {

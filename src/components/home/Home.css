@@ -26,10 +26,3 @@
     flex-wrap: wrap;
     height: fit-content;
 }
-
-.Home .notfound {
-    font-size: var(--font-size-large);
-    font-weight: bold;
-    color: var(--text-secondary);
-    margin-left: 10px;
-}

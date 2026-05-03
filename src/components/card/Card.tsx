@@ -8,20 +8,23 @@ import type { RootState } from '../../redux/store';
 import { useDispatch, useSelector } from 'react-redux';
 import coinsService from '../../services/CoinsService';
 import { setCoinDetails } from '../../redux/coins-slice';
+import { toggleCoin } from '../../redux/selected-coins-slice';
 
 interface CardProps {
     cardData: Coin;
-    isSelected: boolean;
-    onSelectChange: (nameSelected: string, prevSelected: boolean) => void;
+    // isSelected: boolean;
+    // onSelectChange: (nameSelected: string, prevSelected: boolean) => void;
 }
 
-export default function Card({ cardData, isSelected, onSelectChange }: CardProps) {
+export default function Card({ cardData }: CardProps) {
     const { id, symbol, name, image } = cardData;
-    const [isToggled, setIsToggled] = useState(isSelected);
+    // const [isToggled, setIsToggled] = useState(isSelected);
     const [isModalOpen, setModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const dispatch = useDispatch();
     const cache = useSelector((state: RootState) => state.coins.detailsCache[id]);
+    const selectedCoins = useSelector((state: RootState) => state.selectedCoins.selected);
+
 
     const handleMoreInfo = async () => {
         if (isModalOpen) return;
@@ -59,7 +62,8 @@ export default function Card({ cardData, isSelected, onSelectChange }: CardProps
                     <span className="symbol">{symbol}</span>
                     <span className="name">{name}</span>
                 </div>
-                <Slider isActive={isToggled} onToggle={() => { setIsToggled(!isToggled); onSelectChange(name, isToggled); }} />
+                <Slider isActive={selectedCoins.some(selectedId => selectedId === id)}
+                    onToggle={() => { dispatch(toggleCoin(id)) }} />
             </div>
             <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={handleMoreInfo} />
 

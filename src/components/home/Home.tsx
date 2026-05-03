@@ -5,7 +5,9 @@ import { searchCoins, setCoins } from '../../redux/coins-slice';
 import Card from '../card/Card';
 import CoinsService from '../../services/CoinsService';
 import Modal from '../common/modal/Modal';
-import Db from '../../services/Db';
+import type { RootState } from '../../redux/store';
+import { useSelector } from 'react-redux';
+import { closeDialog, confirmReplace } from '../../redux/selected-coins-slice';
 
 export default function Home() {
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -13,9 +15,11 @@ export default function Home() {
     const dispatch = useAppDispatch()
     const filteredCoins = useAppSelector(state => state.coins.filteredCoins)
 
-    const [isModalOpen, setModalOpen] = useState(false);
+    // const [isModalOpen, setModalOpen] = useState(false);
     // const [selectedCoin, setSelectedCoin] = useState<string>('');
-    const [selectedCoins, setSelectedCoins] = useState<string[]>([]);
+    // const [selectedCoins, setSelectedCoins] = useState<string[]>([]);
+    const { selected, showDialog } = useSelector((state: RootState) => state.selectedCoins);
+    const [replacedId, setReplacedId] = useState<string | null>(null);
 
     useEffect(() => {
         (async () => {
@@ -34,19 +38,11 @@ export default function Home() {
         )();
     }, [dispatch]);
 
-    const handleSelectChange = (nameSelected: string, prevSelected: boolean) => {
-        setSelectedCoins(Db.getSelectedCoins());
-        console.log(selectedCoins);
-        if (prevSelected) {
-            Db.removeSelectedCoin(nameSelected);
-        } else {
-            if (selectedCoins.length >= Number(import.meta.env.VITE_MAX_COINS)) {
-                setModalOpen(true);
-                return;
-            }
-            Db.addSelectedCoin(nameSelected);
+    useEffect(() => {
+        if (showDialog) {
+            setReplacedId(null);
         }
-    }
+    }, [showDialog]);
 
     return (
         <div className="Home">
@@ -57,7 +53,7 @@ export default function Home() {
                 {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
                 {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
                 {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_LOADFAILED}</p>}
-                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} isSelected={false} onSelectChange={handleSelectChange} />)}
+                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} />)}
             </div>
 
             {/* TO DO:
@@ -68,15 +64,15 @@ export default function Home() {
             - окно с предупреждением при попытке выделить более 5 монет
             */}
 
-            <Modal open={isModalOpen}
+            <Modal open={showDialog}
                 title={import.meta.env.VITE_TITLE_MAX_COINS}
-                primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => setModalOpen(false) }}
-                secondaryButton={{ text: import.meta.env.VITE_BUTTON_CLOSE, onClick: () => setModalOpen(false) }}>
+                primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => { if (replacedId) dispatch(confirmReplace({ id: replacedId })) } }}
+                secondaryButton={{ text: import.meta.env.VITE_BUTTON_CLOSE, onClick: () => dispatch(closeDialog()) }}>
                 <p>{import.meta.env.VITE_MESSAGE_MAX_COINS_EXCEEDED}</p>
-                {selectedCoins.map(coin => (
-                    <div>
-                        <input type="radio" id={coin} name="selectedCoins" value={coin} />
-                        <label htmlFor={coin}>{coin}</label>
+                {selected.map(coinId => (
+                    <div key={coinId} >
+                        <input type="radio" id={coinId} name="selectedCoins" value={coinId} onChange={() => setReplacedId(coinId)} />
+                        <label htmlFor={coinId}>{coinId}</label>
                     </div>
                 ))}
             </Modal>

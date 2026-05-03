@@ -2,14 +2,14 @@ import './Slider.css';
 
 interface SliderProps {
     isActive: boolean;
-    onToggle: (state: boolean) => void;
+    onToggle: () => void;
 }
 
 export default function Slider({ isActive, onToggle }: SliderProps) {
     return (
         <div
             className={`Slider ${isActive ? 'active' : ''}`}
-            onClick={() => onToggle(!isActive)}
+            onClick={onToggle}
         >
             <div className="thumb" />
         </div>
