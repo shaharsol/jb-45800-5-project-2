@@ -14,10 +14,6 @@ export default function Home() {
     const [isLoaded, setIsLoaded] = useState<boolean>(false)
     const dispatch = useAppDispatch()
     const filteredCoins = useAppSelector(state => state.coins.filteredCoins)
-
-    // const [isModalOpen, setModalOpen] = useState(false);
-    // const [selectedCoin, setSelectedCoin] = useState<string>('');
-    // const [selectedCoins, setSelectedCoins] = useState<string[]>([]);
     const { selected, showDialog } = useSelector((state: RootState) => state.selectedCoins);
     const [replacedId, setReplacedId] = useState<string | null>(null);
 
@@ -51,18 +47,10 @@ export default function Home() {
             </div>
             <div className="cards-container">
                 {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
-                {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
                 {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_LOADFAILED}</p>}
+                {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
                 {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} />)}
             </div>
-
-            {/* TO DO:
-            1. Switch.
-            - сохранение выбранных монет в localStorage
-            - удаление монеты из localStorage при снятии выделения
-            - восстановление из localStorage при загрузке страницы
-            - окно с предупреждением при попытке выделить более 5 монет
-            */}
 
             <Modal open={showDialog}
                 title={import.meta.env.VITE_TITLE_MAX_COINS}

@@ -12,13 +12,10 @@ import { toggleCoin } from '../../redux/selected-coins-slice';
 
 interface CardProps {
     cardData: Coin;
-    // isSelected: boolean;
-    // onSelectChange: (nameSelected: string, prevSelected: boolean) => void;
 }
 
 export default function Card({ cardData }: CardProps) {
     const { id, symbol, name, image } = cardData;
-    // const [isToggled, setIsToggled] = useState(isSelected);
     const [isModalOpen, setModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const dispatch = useDispatch();
