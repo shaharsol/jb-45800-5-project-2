@@ -49,7 +49,7 @@ export default function Home() {
                 {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
                 {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_LOADFAILED}</p>}
                 {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
-                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} />)}
+                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} mode='home' />)}
             </div>
 
             <Modal open={showDialog}

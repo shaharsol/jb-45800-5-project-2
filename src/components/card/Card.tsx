@@ -10,11 +10,15 @@ import coinsService from '../../services/CoinsService';
 import { setCoinDetails } from '../../redux/coins-slice';
 import { toggleCoin } from '../../redux/selected-coins-slice';
 
+
+type CardMode = 'home' | 'recommendations';
+
 interface CardProps {
     cardData: Coin;
+    mode: CardMode;
 }
 
-export default function Card({ cardData }: CardProps) {
+export default function Card({ cardData, mode }: CardProps) {
     const { id, symbol, name, image } = cardData;
     const [isModalOpen, setModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -24,7 +28,7 @@ export default function Card({ cardData }: CardProps) {
 
 
     const handleMoreInfo = async () => {
-        if (isModalOpen) return;
+        if (isModalOpen && (mode !== 'home')) return;
 
         const isCasheValid = cache && (Date.now() - cache.timestamp < import.meta.env.VITE_COIN_DETAILS_CACHE_DURATION);
         if (!isCasheValid) {
@@ -48,8 +52,24 @@ export default function Card({ cardData }: CardProps) {
         }
         setModalOpen(true);
     };
-
     const prices = cache?.data;
+
+    const handleGetRecommendations = async () => {
+        if (isModalOpen && (mode !== 'recommendations')) return;
+
+        try {
+            setIsLoading(true);
+            // await coinsService.getAIRecommendations(id);    
+            setIsLoading(false);
+        } catch (err) {
+            console.log(`Failed to load AI recommendations for coin ${id}`)
+            console.log(err);
+        } finally {
+            setIsLoading(false);
+        }
+
+        setModalOpen(true);
+    };
 
     return (
         <div className="Card">
@@ -59,12 +79,19 @@ export default function Card({ cardData }: CardProps) {
                     <span className="symbol">{symbol}</span>
                     <span className="name">{name}</span>
                 </div>
-                <Slider isActive={selectedCoins.some(selectedId => selectedId === id)}
-                    onToggle={() => { dispatch(toggleCoin(id)) }} />
+                {(mode === 'home') && (
+                    <Slider isActive={selectedCoins.some(selectedId => selectedId === id)}
+                        onToggle={() => { dispatch(toggleCoin(id)) }} />
+                )}
             </div>
-            <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={handleMoreInfo} />
+            {(mode === 'home') && (
+                <Button label={import.meta.env.VITE_BUTTON_MORE_INFO} css="btn-OK" onClick={handleMoreInfo} />
+            )}
+            {(mode === 'recommendations') && (
+                <Button label={import.meta.env.VITE_BUTTON_GET_RECOMMENDATIONS} css="btn-OK" onClick={handleGetRecommendations} />
+            )}
 
-            <Modal open={isModalOpen} title={import.meta.env.VITE_TITLE_COIN_INFO} primaryButton={{
+            <Modal open={isModalOpen && (mode === 'home')} title={import.meta.env.VITE_TITLE_COIN_INFO} primaryButton={{
                 text: import.meta.env.VITE_BUTTON_CLOSE_INFO,
                 onClick: () => setModalOpen(false)
             }}>
@@ -77,6 +104,14 @@ export default function Card({ cardData }: CardProps) {
                         <p>ILS: ₪{prices.ils}</p>
                     </div>
                 )}
+            </Modal>
+
+            <Modal open={isModalOpen && (mode === 'recommendations')} title={import.meta.env.VITE_TITLE_AI_RECOMMENDATIONS} primaryButton={{
+                text: import.meta.env.VITE_BUTTON_CLOSE_RECOMMENDATIONS,
+                onClick: () => setModalOpen(false)
+            }}>
+                {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
+                {!isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_AI_RECOMMENDATIONS_LOADFAILED}</p>}
             </Modal>
         </div>
     );

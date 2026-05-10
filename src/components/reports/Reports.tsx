@@ -48,8 +48,8 @@ export default function Reports() {
     return (
         <div className="Reports">
             {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
+            {!isLoading && !isLoaded && symbols.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_NO_COINS_SELECTED}</p>}
             {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_CRYPTO_DATA_LOADFAILED}</p>}
-            {symbols.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_NO_COINS_SELECTED}</p>}
 
             {!isLoading && isLoaded && <ChartComponent data={prices} title={`${symbols} to USD`} />}
         </div>
