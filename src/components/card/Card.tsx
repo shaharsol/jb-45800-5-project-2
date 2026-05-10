@@ -27,6 +27,7 @@ export default function Card({ cardData, mode }: CardProps) {
     const cache = useSelector((state: RootState) => state.coins.detailsCache[id]);
     const selectedCoins = useSelector((state: RootState) => state.selectedCoins.selected);
     const [recommendation, setRecommendation] = useState('');
+    const [explanation, setExplanation] = useState('');
 
     const handleMoreInfo = async () => {
         if (isModalOpen && (mode !== 'home')) return;
@@ -43,7 +44,6 @@ export default function Card({ cardData, mode }: CardProps) {
                         ils: data.market_data.current_price.ils
                     }
                 }));
-                setIsLoading(false);
             } catch (err) {
                 console.log(`Failed to load coin ${id} details`)
                 console.log(err);
@@ -61,10 +61,11 @@ export default function Card({ cardData, mode }: CardProps) {
         try {
             setIsLoading(true);
             const aiRecommendation = await aiService.getRecommendation(id);
-            setRecommendation(aiRecommendation);
-            setIsLoading(false);
+            setRecommendation(aiRecommendation.recommendation);
+            setExplanation(aiRecommendation.explanation);
         } catch (err) {
             setRecommendation('');
+            setExplanation('');
             console.log(`Failed to load AI recommendations for coin ${id}`)
             console.log(err);
         } finally {
@@ -115,7 +116,12 @@ export default function Card({ cardData, mode }: CardProps) {
             }}>
                 {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
                 {!isLoading && !recommendation && <p className="notfound">{import.meta.env.VITE_MESSAGE_AI_RECOMMENDATIONS_LOADFAILED}</p>}
-                {!isLoading && recommendation && (<p className="ai-recommendation">{recommendation}</p>)}
+                {!isLoading && recommendation && (<div className="ai-recommendation">
+                    <p><strong>Recommendation</strong></p>
+                    <p>{recommendation}</p>
+                    <p><strong>Explanation</strong></p>
+                    <p>{explanation}</p>
+                </div>)}
             </Modal>
         </div>
     );
