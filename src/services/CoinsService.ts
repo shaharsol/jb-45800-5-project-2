@@ -8,10 +8,14 @@ class CoinsService {
         return res.data;
     }
 
-    getCoinDetails = async (id: string) => {
-        const res = await axios.get(`${import.meta.env.VITE_COINS_DATA_URL}/${id}`);
+    getCoinDetails = async (id: string, params?: Record<string, boolean>) => {
+        const res = await axios.get(`${import.meta.env.VITE_COINS_DATA_URL}/${id}`, { params });
         return res.data;
     };
+
+    getCoinAiData = async (id: string) => {
+        return await coinsService.getCoinDetails(id, { market_data: true });
+    }
 };
 
 const coinsService = new CoinsService();

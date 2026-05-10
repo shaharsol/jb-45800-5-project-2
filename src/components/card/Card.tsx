@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import coinsService from '../../services/CoinsService';
 import { setCoinDetails } from '../../redux/coins-slice';
 import { toggleCoin } from '../../redux/selected-coins-slice';
+import aiService from '../../services/AiService';
 
 
 type CardMode = 'home' | 'recommendations';
@@ -25,7 +26,7 @@ export default function Card({ cardData, mode }: CardProps) {
     const dispatch = useDispatch();
     const cache = useSelector((state: RootState) => state.coins.detailsCache[id]);
     const selectedCoins = useSelector((state: RootState) => state.selectedCoins.selected);
-
+    const [recommendation, setRecommendation] = useState('');
 
     const handleMoreInfo = async () => {
         if (isModalOpen && (mode !== 'home')) return;
@@ -59,9 +60,11 @@ export default function Card({ cardData, mode }: CardProps) {
 
         try {
             setIsLoading(true);
-            // await coinsService.getAIRecommendations(id);    
+            const aiRecommendation = await aiService.getRecommendation(id);
+            setRecommendation(aiRecommendation);
             setIsLoading(false);
         } catch (err) {
+            setRecommendation('');
             console.log(`Failed to load AI recommendations for coin ${id}`)
             console.log(err);
         } finally {
@@ -80,7 +83,7 @@ export default function Card({ cardData, mode }: CardProps) {
                     <span className="name">{name}</span>
                 </div>
                 {(mode === 'home') && (
-                    <Slider isActive={selectedCoins.some(selectedId => selectedId === id)}
+                    <Slider isActive={selectedCoins.includes(id)}
                         onToggle={() => { dispatch(toggleCoin(id)) }} />
                 )}
             </div>
@@ -111,7 +114,8 @@ export default function Card({ cardData, mode }: CardProps) {
                 onClick: () => setModalOpen(false)
             }}>
                 {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
-                {!isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_AI_RECOMMENDATIONS_LOADFAILED}</p>}
+                {!isLoading && !recommendation && <p className="notfound">{import.meta.env.VITE_MESSAGE_AI_RECOMMENDATIONS_LOADFAILED}</p>}
+                {!isLoading && recommendation && (<p className="ai-recommendation">{recommendation}</p>)}
             </Modal>
         </div>
     );

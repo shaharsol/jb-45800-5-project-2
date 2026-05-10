@@ -14,6 +14,7 @@
     border-radius: 12px;
     padding: 10px;
     min-width: 300px;
+    max-width: 800px;
 }
 
 .modal-open {
@@ -24,7 +25,8 @@
     text-align: center;
     font-weight: bold;
     font-size: var(--font-size-large);
-    margin-bottom: 16px;
+    margin-top: 5px;
+    margin-bottom: 0;
 }
 
 .modal-body {
@@ -39,5 +41,12 @@
     flex-direction: row;
     justify-content: center;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 5px;
+}
+
+.ai-recommendation {
+    text-align: justify;
+    text-justify: inter-word;
+    line-height: 1.5;
+    padding: 0 10px;
 }
