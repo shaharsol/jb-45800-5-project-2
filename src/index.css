@@ -1,0 +1,16 @@
+:root {
+  --bg-main: #fdf5e6;
+  --card-bg: white;
+  --card-border: #F7CF77;
+  --button-Ok-color: #f2b42c;
+  --button-Close-color: #9B3B1B;
+  --slider-off: #ffeecd;
+  --slider-thumb: white;
+  --text-main: #333;
+  --text-secondary: #999;
+  --font-size-large: 18px;
+  --font-size-medium: 14px;
+  --font-size-small: 12px;
+  --font-family: 'Arial', sans-serif;
+
+}

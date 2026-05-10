@@ -1,0 +1,28 @@
+.Home {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    background-color: var(--bg-main);
+}
+
+.Home .search-bar {
+    height: fit-content;
+    margin: 10px;
+    align-items: end;
+}
+
+.Home .search-bar input {
+    padding: 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.Home .cards-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: fit-content;
+}

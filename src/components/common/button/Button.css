@@ -1,0 +1,19 @@
+.Button {
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-Narrow {
+ width: auto;
+}
+.btn-OK {
+  background: var(--button-Ok-color);
+} 
+.btn-Close {
+  background: var(--button-Close-color);
+}

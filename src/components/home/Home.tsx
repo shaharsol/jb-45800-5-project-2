@@ -1,0 +1,69 @@
+import './Home.css';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { useEffect, useState } from 'react';
+import { searchCoins, setCoins } from '../../redux/coins-slice';
+import Card from '../card/Card';
+import CoinsService from '../../services/CoinsService';
+import Modal from '../common/modal/Modal';
+import type { RootState } from '../../redux/store';
+import { useSelector } from 'react-redux';
+import { closeDialog, confirmReplace } from '../../redux/selected-coins-slice';
+
+export default function Home() {
+    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const [isLoaded, setIsLoaded] = useState<boolean>(false)
+    const dispatch = useAppDispatch()
+    const filteredCoins = useAppSelector(state => state.coins.filteredCoins)
+    const { selected, showDialog } = useSelector((state: RootState) => state.selectedCoins);
+    const [replacedId, setReplacedId] = useState<string | null>(null);
+
+    useEffect(() => {
+        (async () => {
+            try {
+                setIsLoading(true);
+                const data = await CoinsService.getCoins();
+                dispatch(setCoins(data));
+                setIsLoaded(true);
+            } catch (err) {
+                setIsLoaded(false);
+                setIsLoading(false);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        )();
+    }, [dispatch]);
+
+    useEffect(() => {
+        if (showDialog) {
+            setReplacedId(null);
+        }
+    }, [showDialog]);
+
+    return (
+        <div className="Home">
+            <div className="search-bar">
+                <input type="text" placeholder="Search coins..." onChange={(e) => dispatch(searchCoins(e.target.value))} />
+            </div>
+            <div className="cards-container">
+                {isLoading && <p className="notfound">{import.meta.env.VITE_MESSAGE_LOADING}</p>}
+                {!isLoading && !isLoaded && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_LOADFAILED}</p>}
+                {!isLoading && isLoaded && filteredCoins.length === 0 && <p className="notfound">{import.meta.env.VITE_MESSAGE_COINS_NOTFOUND}</p>}
+                {!isLoading && isLoaded && filteredCoins.map(c => <Card key={c.id} cardData={c} mode='home' />)}
+            </div>
+
+            <Modal open={showDialog}
+                title={import.meta.env.VITE_TITLE_MAX_COINS}
+                primaryButton={{ text: import.meta.env.VITE_BUTTON_CONFIRM, onClick: () => { if (replacedId) dispatch(confirmReplace({ id: replacedId })) } }}
+                secondaryButton={{ text: import.meta.env.VITE_BUTTON_CLOSE, onClick: () => dispatch(closeDialog()) }}>
+                <p>{import.meta.env.VITE_MESSAGE_MAX_COINS_EXCEEDED}</p>
+                {selected.map(coinId => (
+                    <div key={coinId} >
+                        <input type="radio" id={coinId} name="selectedCoins" value={coinId} onChange={() => setReplacedId(coinId)} />
+                        <label htmlFor={coinId}>{coinId}</label>
+                    </div>
+                ))}
+            </Modal>
+        </div>
+    )
+}

@@ -1,0 +1,16 @@
+.Recommendations {
+    display: flex;
+    flex-direction: column;
+    
+    background-color: var(--bg-main);
+    height: 100%;
+}
+.Recommendations .cards-container {
+     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: fit-content;
+}
+.Recommendations .notfound {
+    text-align: center;
+}
