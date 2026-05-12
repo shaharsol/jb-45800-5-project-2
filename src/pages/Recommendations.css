@@ -1,0 +1,279 @@
+.recs-page {
+  max-width: 860px;
+}
+
+.recs-page .page-title {
+  margin: 0 0 1.25rem;
+  color: #f8fafc;
+  font-size: 1.5rem;
+}
+
+/* ── Controls ────────────────────────────────── */
+.recs-controls {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.9rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recs-key-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.key-badge {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-badge--set {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.btn-link {
+  all: unset;
+  cursor: pointer;
+  color: #f59e0b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link:hover {
+  color: #fbbf24;
+}
+
+.btn-link--danger {
+  color: #f87171;
+}
+
+.btn-link--danger:hover {
+  color: #fca5a5;
+}
+
+/* ── Key form ────────────────────────────────── */
+.key-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.key-input {
+  flex: 1;
+  min-width: 240px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.key-input:focus {
+  border-color: #f59e0b;
+}
+
+/* ── Buttons ─────────────────────────────────── */
+.btn-primary {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: #f59e0b;
+  color: #0f172a;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #d97706;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  border: none;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: inherit;
+  background: #334155;
+  color: #cbd5e1;
+  transition: background 0.15s ease;
+}
+
+.btn-cancel:hover {
+  background: #475569;
+  color: #f8fafc;
+}
+
+/* ── Radio coin list ─────────────────────────── */
+.recs-label {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  transition: background 0.15s ease;
+}
+
+.radio-option:hover {
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.radio-coin-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.btn-get-rec {
+  align-self: flex-start;
+}
+
+/* ── Error ───────────────────────────────────── */
+.recs-error {
+  margin: 1rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+/* ── Loading ─────────────────────────────────── */
+.recs-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  color: #94a3b8;
+}
+
+.recs-loading .spinner {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #334155;
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: recsSpin 0.8s linear infinite;
+}
+
+@keyframes recsSpin {
+  to { transform: rotate(360deg); }
+}
+
+.recs-loading p {
+  margin: 0;
+}
+
+/* ── Results ─────────────────────────────────── */
+.recs-results {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rec-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.rec-coin-name {
+  margin: 0 0 0.5rem;
+  color: #f59e0b;
+  font-size: 1.1rem;
+}
+
+.rec-text {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.65;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+/* ── Empty state ─────────────────────────────── */
+.recs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  max-width: 560px;
+}
+
+.recs-empty .empty-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.recs-empty h2 {
+  margin: 0;
+  color: #f59e0b;
+  font-size: 1.6rem;
+}
+
+.recs-empty p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.65;
+  max-width: 420px;
+}
+
+.link-accent {
+  color: #f59e0b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-accent:hover {
+  color: #fbbf24;
+}

@@ -1,0 +1,173 @@
+/* ── Backdrop ──────────────────────────────────── */
+.info-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: infoFadeIn 0.2s ease;
+}
+
+@keyframes infoFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal card ───────────────────────────────── */
+.info-modal {
+  position: relative;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  width: min(420px, 100%);
+  outline: none;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: infoSlideUp 0.25s ease;
+}
+
+@keyframes infoSlideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Close button ─────────────────────────────── */
+.info-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  all: unset;
+  cursor: pointer;
+  font-size: 1.6rem;
+  color: #64748b;
+  line-height: 1;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+  transition: color 0.15s, background 0.15s;
+}
+
+.info-close:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Header ───────────────────────────────────── */
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-coin-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0f172a;
+  flex-shrink: 0;
+}
+
+.info-symbol {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.info-name {
+  margin: 0.15rem 0 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ── Prices ───────────────────────────────────── */
+.info-prices {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+.info-price-row:last-child {
+  border-bottom: none;
+}
+
+.info-price-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.info-price-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Loading ──────────────────────────────────── */
+.info-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  padding: 2rem 0;
+}
+
+.info-spinner {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #334155;
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: infoSpin 0.75s linear infinite;
+}
+
+@keyframes infoSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Error ────────────────────────────────────── */
+.info-error {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.info-error p {
+  margin: 0 0 0.75rem;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.info-retry {
+  border: none;
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: #f59e0b;
+  color: #0f172a;
+  transition: background 0.15s;
+}
+
+.info-retry:hover {
+  background: #d97706;
+}
