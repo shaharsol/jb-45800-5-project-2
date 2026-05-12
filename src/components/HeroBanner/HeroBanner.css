@@ -1,0 +1,45 @@
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.7)),
+    url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1400&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #1e293b;
+}
+
+.hero-overlay {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #f59e0b;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 20px rgba(245, 158, 11, 0.3);
+}
+
+.hero-subtitle {
+  margin: 0.5rem 0 0;
+  color: #94a3b8;
+  font-size: 1.05rem;
+  max-width: 520px;
+}
+
+@media (max-width: 600px) {
+  .hero-banner {
+    min-height: 160px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+}
