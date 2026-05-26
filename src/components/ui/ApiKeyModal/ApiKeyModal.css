@@ -9,6 +9,20 @@
   box-shadow: var(--shadow-lg);
 }
 
+.api-key-modal__models-hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+
+.api-key-modal__models-error {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--danger);
+}
+
 .api-key-modal__header {
   margin-bottom: 24px;
 }

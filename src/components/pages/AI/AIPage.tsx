@@ -226,16 +226,22 @@ export default function AIPage() {
                 {rec?.data && !rec.loading && (
                   <div
                     className={`ai-rec-result ${
-                      rec.data.shouldBuy ? 'ai-rec-result--buy' : 'ai-rec-result--sell'
+                      rec.data.verdict === 'BUY' ? 'ai-rec-result--buy' :
+                      rec.data.verdict === 'HOLD' ? 'ai-rec-result--hold' :
+                      'ai-rec-result--sell'
                     }`}
                   >
                     <div className="ai-rec-result__verdict">
                       <span
                         className={
-                          rec.data.shouldBuy ? 'verdict-buy' : 'verdict-sell'
+                          rec.data.verdict === 'BUY' ? 'verdict-buy' :
+                          rec.data.verdict === 'HOLD' ? 'verdict-hold' :
+                          'verdict-sell'
                         }
                       >
-                        {rec.data.shouldBuy ? '✅ BUY' : '⚠ HOLD / SELL'}
+                        {rec.data.verdict === 'BUY' ? '✅ BUY' :
+                         rec.data.verdict === 'HOLD' ? '⏸ HOLD' :
+                         '🔴 SELL'}
                       </span>
                     </div>
                     <div className="ai-rec-result__text">

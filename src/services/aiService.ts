@@ -1,7 +1,7 @@
 import type { CoinForAI } from '../models/CoinDetail';
 
 export interface AIRecommendation {
-  shouldBuy: boolean;
+  verdict: 'BUY' | 'HOLD' | 'SELL';
   reasoning: string;
 }
 
@@ -61,6 +61,50 @@ async function resolveGeminiModel(apiKey: string): Promise<string> {
 }
 
 const OPENAI_BASE_URL = 'https://api.openai.com/v1';
+
+export async function fetchGeminiModels(
+  apiKey: string,
+): Promise<{ value: string; label: string }[]> {
+  for (const apiVersion of ['v1beta', 'v1']) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/${apiVersion}/models?key=${apiKey}`,
+    );
+    if (!res.ok) continue;
+    const data = (await res.json()) as {
+      models?: Array<{
+        name: string;
+        displayName?: string;
+        supportedGenerationMethods?: string[];
+      }>;
+    };
+    const models = (data.models ?? [])
+      .filter((m) =>
+        (m.supportedGenerationMethods ?? []).includes('generateContent'),
+      )
+      .map((m) => ({
+        value: m.name.replace('models/', ''),
+        label: m.displayName ?? m.name.replace('models/', ''),
+      }));
+    if (models.length > 0) return models;
+  }
+  throw new Error('Could not fetch Gemini models — check your API key.');
+}
+
+export async function fetchOpenAIModels(
+  apiKey: string,
+): Promise<{ value: string; label: string }[]> {
+  const res = await fetch(`${OPENAI_BASE_URL}/models`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+  });
+  if (!res.ok)
+    throw new Error(`OpenAI ${res.status}: could not fetch models.`);
+  const data = (await res.json()) as { data: Array<{ id: string }> };
+  const ids = (data.data ?? [])
+    .map((m) => m.id)
+    .filter((id) => /^(gpt-|o1|o3|o4)/.test(id))
+    .sort((a, b) => b.localeCompare(a));
+  return ids.map((id) => ({ value: id, label: id }));
+}
 
 export const getStoredApiKey = (): string | null =>
   localStorage.getItem('ai_api_key');
@@ -157,8 +201,9 @@ export const getAIRecommendation = async (
     content = data.choices[0].message.content.trim();
   }
 
-  const shouldBuy = /VERDICT:\s*BUY/i.test(content);
-  return { shouldBuy, reasoning: content };
+  const verdictMatch = /VERDICT:\s*(BUY|HOLD|SELL)/i.exec(content);
+  const verdict = (verdictMatch?.[1]?.toUpperCase() ?? 'HOLD') as 'BUY' | 'HOLD' | 'SELL';
+  return { verdict, reasoning: content };
 };
 
 export const getAllAIRecommendations = async (

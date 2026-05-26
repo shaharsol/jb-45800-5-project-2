@@ -79,6 +79,11 @@
   border-color: var(--success);
 }
 
+.ai-rec-result--hold {
+  background: var(--warning-bg, rgba(245, 158, 11, 0.1));
+  border-color: var(--warning, #f59e0b);
+}
+
 .ai-rec-result--sell {
   background: var(--danger-bg);
   border-color: var(--danger);
@@ -93,7 +98,8 @@
   margin-bottom: 8px;
 }
 
-.verdict-buy { color: var(--success); }
+.verdict-buy  { color: var(--success); }
+.verdict-hold { color: var(--warning, #f59e0b); }
 .verdict-sell { color: var(--danger); }
 
 .ai-rec-result__text {
