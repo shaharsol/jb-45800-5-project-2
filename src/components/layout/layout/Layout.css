@@ -1,0 +1,79 @@
+/* ===== Layout Shell ===== */
+.Layout {
+  height: 100svh;
+  width: min(100%, 1680px);
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+
+/* ===== Header Region ===== */
+.Layout > header {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+/* ===== Main Region ===== */
+.Layout > main {
+  display: flex;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(17, 26, 46, 0.96) 0%, rgba(13, 20, 34, 0.96) 100%);
+  box-shadow: var(--shadow);
+}
+
+.Layout .main-content-shell {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.Layout .main-content-shell > * {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* ===== Main Scrollbar ===== */
+.Layout > main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.Layout > main::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+
+.Layout > main::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  border: 2px solid rgba(10, 16, 28, 0.7);
+}
+
+.Layout > main::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .Layout {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .Layout > header {
+    top: 6px;
+  }
+
+  .Layout > main {
+    border-radius: 10px;
+  }
+}

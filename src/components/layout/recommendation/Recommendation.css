@@ -1,0 +1,174 @@
+/* ===== Recommendation Shell ===== */
+.Recommendation {
+	width: 100%;
+	margin: 0 auto;
+	padding: 14px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	background: linear-gradient(180deg, rgba(17, 26, 46, 0.9) 0%, rgba(12, 19, 33, 0.9) 100%);
+}
+
+/* ===== Header ===== */
+.recommendation-header h2 {
+	margin: 0;
+	color: var(--text-strong);
+}
+
+.recommendation-header p {
+	margin: 6px 0 14px;
+	color: var(--text-muted);
+	font-size: 14px;
+}
+
+/* ===== Form ===== */
+.api-key-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.api-key-panel label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #b9c9e2;
+}
+
+.api-key-panel input {
+	height: 38px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid var(--border);
+	outline: none;
+	background: rgba(11, 18, 31, 0.78);
+	color: var(--text-strong);
+}
+
+.api-key-panel input:focus {
+	border-color: rgba(59, 130, 246, 0.6);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.radio-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.radio-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(17, 28, 46, 0.74);
+	color: var(--text);
+}
+
+.recommend-btn {
+	border: 1px solid rgba(59, 130, 246, 0.46);
+	border-radius: 10px;
+	padding: 10px 14px;
+	font-weight: 600;
+	background: rgba(59, 130, 246, 0.18);
+	color: #dbeafe;
+	cursor: pointer;
+}
+
+.recommend-btn:hover:not(:disabled) {
+	transform: scale(1.02);
+	box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15) inset;
+}
+
+.recommend-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* ===== Result ===== */
+.status-message {
+	margin: 10px 0;
+	color: var(--text-muted);
+}
+
+.status-message.error {
+	color: #fda4af;
+}
+
+.recommendation-card {
+	margin-top: 14px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 14px;
+	background: rgba(10, 17, 29, 0.74);
+}
+
+.recommendation-card h3 {
+	margin: 0 0 6px;
+	color: var(--text-strong);
+}
+
+.decision {
+	margin: 0 0 8px;
+	font-weight: 700;
+}
+
+.decision.buy {
+	color: var(--green);
+}
+
+.decision.hold {
+	color: #f4b93f;
+}
+
+.decision.sell {
+	color: var(--red);
+}
+
+.reason {
+	margin: 0;
+	color: #becee5;
+	line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+	.Recommendation {
+		padding: 12px;
+	}
+
+	.recommendation-header p {
+		font-size: 13px;
+	}
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 700px) {
+	.Recommendation {
+		padding: 10px;
+	}
+
+	.radio-list {
+		gap: 8px;
+	}
+
+	.recommend-btn {
+		width: 100%;
+	}
+}
+
+@media (max-width: 420px) {
+	.api-key-panel input {
+		height: 36px;
+	}
+
+	.radio-item {
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.recommendation-card {
+		padding: 12px;
+	}
+}
