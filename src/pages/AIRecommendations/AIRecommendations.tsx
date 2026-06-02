@@ -50,7 +50,7 @@ Start your answer with "BUY" or "DO NOT BUY" on the first line.
       }))
     } catch (error) {
       console.log(error)
-      alert('Failed to generate recommendation. Make sure the server is running.')
+      alert('Failed to generate recommendation. Please try again.')
     } finally {
       setLoading(null)
     }
