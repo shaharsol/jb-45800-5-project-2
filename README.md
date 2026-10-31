@@ -6,6 +6,10 @@ A modern Single Page Application (SPA) built with **React 19 + TypeScript + Redu
 
 ---
 
+## System design
+
+![CryptoScope system design](cryptoscope-system-design.png)
+
 ## Features
 
 | Feature | Description |
